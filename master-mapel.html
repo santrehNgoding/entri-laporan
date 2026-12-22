@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mata pelajaran | Laporan Guru Tugas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<!-- ikon -->
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18 14.4c2.2.7 3.5 2.6 3.5 5.6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 016.5 2H20v17H6.5A2.5 2.5 0 004 21.5z"/><path d="M8 7h8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5l8-2 8 2v16"/><path d="M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/><path d="M10 21v-4h4v4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+  <symbol id="i-event" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-usercheck" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6"/><path d="M15 17l2 2 4-4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5"/><path d="M4 4h16"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- Sidebar: isinya dibuat oleh js/sidebar.js -->
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi"></aside>
+  <script src="js/sidebar.js"></script>
+  
+  <div class="overlay" id="overlay"></div>
+
+  <main class="content">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div>
+        <h1>Mata pelajaran</h1>
+        <div class="date" id="today"></div>
+      </div>
+      <div class="spacer"></div>
+      <a class="pill" href="#" title="Kelola tahun pelajaran"><span class="dot"></span>Tahun pelajaran <b id="tahun"></b></a>
+      <div class="me">
+        <div class="avatar">AD</div>
+        <div><strong>Admin Utama</strong><span>Administrator</span></div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="head">
+        <div>
+          <h3>Data mata pelajaran</h3>
+          <p class="sub" id="total"></p>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn-ghost" id="btnTemplate"><svg class="ic"><use href="#i-file"/></svg>Unduh template</button>
+          <button type="button" class="btn-ghost" id="btnExport"><svg class="ic"><use href="#i-download"/></svg>Unduh semua data</button>
+          <button type="button" class="btn-ghost" id="btnUpload"><svg class="ic"><use href="#i-upload"/></svg>Unggah data</button>
+          <button type="button" class="btn btn-fit" id="btnAdd"><svg class="ic"><use href="#i-plus"/></svg>Tambah data</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <label class="sr-only" for="fKode">Cari kode mapel</label>
+          <input type="text" id="fKode" placeholder="Cari kode mapel" autocomplete="off">
+        </div>
+        <div class="search">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <label class="sr-only" for="fNama">Cari nama mata pelajaran</label>
+          <input type="text" id="fNama" placeholder="Cari nama mata pelajaran" autocomplete="off">
+        </div>
+        <button type="button" class="btn-ghost" id="reset">Reset</button>
+      </div>
+
+      <div class="table-wrap">
+        <table style="min-width:620px">
+          <thead>
+            <tr><th scope="col">No</th><th scope="col">Kode mapel</th><th scope="col">Nama mata pelajaran</th><th scope="col">Aksi</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <div class="pager">
+        <div class="size">
+          <label for="size">Tampilkan</label>
+          <select id="size"><option>10</option><option>25</option><option>50</option><option>100</option></select>
+          <span>baris per halaman</span>
+          <span id="info" aria-live="polite"></span>
+        </div>
+        <nav class="pages" id="pages" aria-label="Halaman tabel"></nav>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+
+<script src="js/shell.js"></script>
+<script src="js/master-table.js"></script>
+<script src="js/master-mapel.js"></script>
+</body>
+</html>

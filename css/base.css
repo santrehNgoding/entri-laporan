@@ -1,0 +1,17 @@
+/* base.css — variabel warna, font, reset. Dimuat di SEMUA halaman. */
+:root{
+  --green-900:#003007;   /* utama: teks, tombol */
+  --green-800:#003C08;   /* hover tombol */
+  --mint-50:#F0FEF0;     /* latar, kolom input */
+  --mint-300:#A8E7B0;    /* aksen lembut */
+  --orange:#F96300;      /* tautan, fokus, penanda penting */
+  --ink:var(--green-900);
+  --muted:#4d6b52;
+  --line:#cfeed3;
+  --font:'Poppins',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--mint-50)}
+a{color:var(--orange)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

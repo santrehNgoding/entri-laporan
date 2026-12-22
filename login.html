@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Masuk | Laporan Guru Tugas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Laravel: href="{{ asset('css/base.css') }}" dst. -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+  <body>
+    <main class="card">
+      <section class="left">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#A8E7B0"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 4h10l4 4v12H5z" />
+              <path d="M9 13l2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            Laporan Guru Tugas<small>Entri &amp; verifikasi laporan</small>
+          </div>
+        </div>
+
+        <div class="form-wrap">
+          <h1>Selamat datang</h1>
+          <p class="lead">
+            Masuk dengan akun yang diberikan admin untuk melanjutkan.
+          </p>
+
+          <div class="alert" id="alert" role="alert">
+            Username atau kata sandi belum sesuai. Periksa lagi lalu coba masuk
+            kembali.
+          </div>
+
+          <!-- Laravel: <form method="POST" action="{{ route('login') }}"> + @csrf -->
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="username">Username atau email</label>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Masukkan username atau email"
+                autocomplete="username"
+                required
+              />
+            </div>
+            <div class="field pw">
+              <label for="password">Kata sandi</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Masukkan kata sandi"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle"
+                id="toggle"
+                aria-label="Tampilkan kata sandi"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <div class="row">
+              <label class="check" style="margin: 0"
+                ><input type="checkbox" name="remember" /> Ingat saya</label
+              >
+              <a href="#">Lupa kata sandi?</a>
+            </div>
+            <button class="btn" type="submit">Masuk</button>
+          </form>
+
+          <p class="help">
+            Belum punya akun atau mengalami kendala?<br />Hubungi admin di
+            <a href="mailto:admin@example.com">admin@example.com</a>
+          </p>
+        </div>
+
+        <p class="foot">&copy; 2026 Laporan Guru Tugas</p>
+      </section>
+
+      <aside class="right" aria-hidden="true">
+        <svg class="leaf leaf-1" viewBox="0 0 200 200">
+          <path
+            d="M20 180C20 90 80 20 180 20c0 100-60 160-160 160z"
+            fill="#0c5a1a"
+          />
+          <path
+            d="M30 170C80 120 120 80 170 30"
+            stroke="#A8E7B0"
+            stroke-opacity=".35"
+            stroke-width="2"
+            fill="none"
+          />
+        </svg>
+        <svg class="leaf leaf-2" viewBox="0 0 200 200">
+          <path
+            d="M180 180C180 90 120 20 20 20c0 100 60 160 160 160z"
+            fill="#0c5a1a"
+          />
+          <path
+            d="M170 170C120 120 80 80 30 30"
+            stroke="#A8E7B0"
+            stroke-opacity=".35"
+            stroke-width="2"
+            fill="none"
+          />
+        </svg>
+        <svg class="leaf leaf-3" viewBox="0 0 200 200">
+          <path
+            d="M20 180C20 90 80 20 180 20c0 100-60 160-160 160z"
+            fill="#1f7a30"
+          />
+          <path
+            d="M30 170C80 120 120 80 170 30"
+            stroke="#F0FEF0"
+            stroke-opacity=".4"
+            stroke-width="2"
+            fill="none"
+          />
+        </svg>
+        <svg class="leaf leaf-4" viewBox="0 0 200 200">
+          <path
+            d="M180 180C180 90 120 20 20 20c0 100 60 160 160 160z"
+            fill="#2c8f3f"
+          />
+        </svg>
+
+        <div class="glass">
+          <h2>
+            Laporan tugas tercatat rapi, diperiksa pendamping, lalu sampai ke
+            admin.
+          </h2>
+          <p>
+            Isi laporan kapan saja, simpan sebagai draft, dan kirim saat siap.
+            Pendamping akan memeriksa dan memberi catatan bila perlu.
+          </p>
+          <div class="flow">
+            <span>Isi laporan</span><i>›</i><span>Diverifikasi pendamping</span
+            ><i>›</i><span>Disetujui</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="js/login.js"></script>
+  </body>
+</html>
